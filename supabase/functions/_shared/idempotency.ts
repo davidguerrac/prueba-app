@@ -38,6 +38,12 @@ export async function scheduleRecompute(
 /**
  * Atomically claims a pending job_run row for processing.
  * Returns null if no claimable job exists (noop).
+ *
+ * Two-step claim:
+ *   1. Transition status → processing (guarded by status + scheduled_for).
+ *   2. Increment attempt_count in a separate update on the returned row id.
+ * This avoids any dependency on a server-side RPC function and keeps the
+ * increment deterministic regardless of the Supabase client version.
  */
 export async function claimJob(idempotencyKey: string | null): Promise<Record<string, unknown> | null> {
   if (!idempotencyKey) return null
@@ -45,15 +51,24 @@ export async function claimJob(idempotencyKey: string | null): Promise<Record<st
 
   const { data, error } = await db
     .from('job_run')
-    .update({ status: 'processing', started_at: new Date().toISOString(), attempt_count: db.rpc('increment_attempt') })
+    .update({ status: 'processing', started_at: new Date().toISOString() })
     .eq('idempotency_key', idempotencyKey)
     .eq('status', 'pending')
     .lte('scheduled_for', new Date().toISOString())
     .select()
     .single()
 
-  if (error) return null
-  return data as Record<string, unknown>
+  if (error || !data) return null
+
+  const row = data as Record<string, unknown>
+  const currentCount = typeof row['attempt_count'] === 'number' ? row['attempt_count'] : 0
+
+  await db
+    .from('job_run')
+    .update({ attempt_count: currentCount + 1 })
+    .eq('id', row['id'])
+
+  return { ...row, attempt_count: currentCount + 1 }
 }
 
 export async function markJobSucceeded(jobId: string): Promise<void> {

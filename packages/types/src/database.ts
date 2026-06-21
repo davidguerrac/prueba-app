@@ -19,6 +19,12 @@ export type Json =
   | Json[]
 
 export type IriModeEnum = 'calibration' | 'transition' | 'goal'
+export type IriComponentEnum =
+  | 'composition'
+  | 'strength'
+  | 'sleep_recovery'
+  | 'cardio'
+  | 'habits'
 
 // This type will be replaced by supabase gen types output.
 // Keeping it minimal so packages that import it compile now.
@@ -33,6 +39,7 @@ export interface Database {
     Functions: Record<string, never>
     Enums: {
       iri_mode: IriModeEnum
+      iri_component: IriComponentEnum
     }
   }
 }
