@@ -1,0 +1,15 @@
+{
+  "_description": "D7 fixture: calibration mode → R1-R5 suppressed; only R6/data-quality nudge allowed",
+  "mode": "calibration",
+  "iriMode": "calibration",
+  "calibrationGateCompletedAt": null,
+  "targetDate": "2026-06-21",
+  "snapshot": {
+    "protein_adherence_7d": 0.75,
+    "avg_sleep_min_7d": 380,
+    "weekly_km_4w": 30.0,
+    "working_sets_7d": 8,
+    "health_veto_active": false,
+    "active_risk_codes": []
+  }
+}

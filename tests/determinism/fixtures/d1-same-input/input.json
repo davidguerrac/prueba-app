@@ -1,0 +1,58 @@
+{
+  "_description": "D1 fixture: same snapshot + config → byte-equivalent IRI JSON",
+  "localDate": "2026-06-21",
+  "mode": "goal",
+  "calculationVersion": "athleteos-fs-1.0",
+  "seasonWeights": {
+    "composition": 0.20,
+    "strength": 0.25,
+    "sleep_recovery": 0.20,
+    "cardio": 0.20,
+    "habits": 0.15
+  },
+  "compositionInputs": {
+    "body_fat_pct": 23.5,
+    "lean_mass_kg": 59.0,
+    "weight_kg": 77.0,
+    "waist_cm": 84.0,
+    "body_fat_baseline": 22.0,
+    "lean_mass_baseline": 60.0
+  },
+  "strengthInputs": {
+    "bench_e1rm": 76.0,
+    "squat_e1rm": 100.0,
+    "deadlift_e1rm": 120.0,
+    "working_sets_trailing_7d": 12,
+    "bench_baseline": 80.0,
+    "squat_baseline": 100.0,
+    "deadlift_baseline": 120.0,
+    "volume_floor_sets": 12,
+    "body_weight_kg": 77.0
+  },
+  "sleepRecoveryInputs": {
+    "avg_sleep_min_7d": 431,
+    "avg_deep_pct_7d": 0.14,
+    "avg_rem_pct_7d": 0.21,
+    "avg_awakenings_7d": 2.1,
+    "resting_hr": 52,
+    "hrv": null,
+    "sleep_confidence": 0.90
+  },
+  "cardioInputs": {
+    "weekly_km_trailing_4w": 42.0,
+    "long_run_km_trailing_4w": 14.0,
+    "avg_pace_sec_per_km": 330,
+    "weekly_km_baseline": 50.0,
+    "long_run_km_baseline": 15.0,
+    "pace_10k_baseline_sec": 320
+  },
+  "habitsInputs": {
+    "protein_adherence_7d": 0.82,
+    "calorie_adherence_7d": 0.91,
+    "sleep_log_days_trailing_7d": 7,
+    "workout_log_days_trailing_7d": 5,
+    "weight_log_days_trailing_7d": 6,
+    "protein_target_g": 155,
+    "calorie_target_kcal": 2600
+  }
+}

@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Build outputs
+.next
+dist
+.turbo
+out
+
+# Environment files (never commit real values)
+.env
+.env.local
+.env.*.local
+supabase/.env
+supabase/.env.local
+
+# Supabase local instance
+supabase/.branches
+supabase/.temp
+
+# Test coverage
+coverage
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea
+.vscode
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Playwright
+apps/web/playwright-report
+apps/web/test-results

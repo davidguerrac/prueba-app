@@ -1,0 +1,21 @@
+{
+  "_description": "D4 fixture: composition inputs all null → score=50, confidence contribution=0",
+  "localDate": "2026-06-21",
+  "mode": "goal",
+  "calculationVersion": "athleteos-fs-1.0",
+  "seasonWeights": {
+    "composition": 0.20,
+    "strength": 0.25,
+    "sleep_recovery": 0.20,
+    "cardio": 0.20,
+    "habits": 0.15
+  },
+  "compositionInputs": {
+    "body_fat_pct": null,
+    "lean_mass_kg": null,
+    "weight_kg": null,
+    "waist_cm": null,
+    "body_fat_baseline": null,
+    "lean_mass_baseline": null
+  }
+}

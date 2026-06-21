@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens — light mode ────────────────────────────────────────────── */
+:root {
+  --color-brand-primary: #0F766E;
+  --color-brand-accent: #0D9488;
+
+  --color-data-composition: #7C3AED;
+  --color-data-strength: #DC2626;
+  --color-data-recovery: #2563EB;
+  --color-data-cardio: #D97706;
+  --color-data-habits: #16A34A;
+
+  --color-success: #15803D;
+  --color-information: #1D4ED8;
+  --color-warning: #B45309;
+  --color-critical: #B91C1C;
+  --color-neutral: #475569;
+
+  --color-bg: #FFFFFF;
+  --color-bg-subtle: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-text: #0F172A;
+  --color-text-muted: #64748B;
+
+  --font-sans: 'Inter', 'system-ui', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* ── Design tokens — dark mode (semantic remapping, NOT inversion) ─────────── */
+[data-theme="dark"] {
+  --color-bg: #0F172A;
+  --color-bg-subtle: #1E293B;
+  --color-border: #334155;
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+
+  /* Component colors retain their identity in dark mode (only lightness shifts) */
+  --color-data-composition: #A78BFA;
+  --color-data-strength: #F87171;
+  --color-data-recovery: #60A5FA;
+  --color-data-cardio: #FCD34D;
+  --color-data-habits: #4ADE80;
+
+  --color-success: #4ADE80;
+  --color-information: #60A5FA;
+  --color-warning: #FCD34D;
+  --color-critical: #F87171;
+}
+
+/* ── Base styles ─────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  /* Mobile-first: no horizontal overflow */
+  overflow-x: hidden;
+}
+
+/* ── Reduced motion support ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Focus-visible ring ──────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ── Safe area (iOS notch / home indicator) ──────────────────────────────────── */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
