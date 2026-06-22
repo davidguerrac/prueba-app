@@ -19,6 +19,11 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
+  // Demo mode: bypass auth so the dashboard is visible with mock data
+  if (process.env.NEXT_PUBLIC_DEMO === 'true') {
+    return NextResponse.next()
+  }
+
   const { supabaseResponse, user } = await updateSupabaseSession(request)
 
   // No valid session — redirect to sign-in

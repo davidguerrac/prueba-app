@@ -12,11 +12,13 @@ export default async function RootPage() {
   }
 
   // Check whether onboarding is complete
-  const { data: profile } = await supabase
+  const { data: profileRow } = await supabase
     .from('user_profile')
     .select('onboarding_completed_at')
     .eq('id', user.id)
     .single()
+
+  const profile = profileRow as { onboarding_completed_at: string | null } | null
 
   if (!profile?.onboarding_completed_at) {
     redirect('/onboarding')
